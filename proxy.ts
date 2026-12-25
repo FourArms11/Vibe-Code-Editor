@@ -9,7 +9,9 @@ export default auth((req) => {
     const {pathname} = req.nextUrl
     const isLoggedIn = !!req.auth
 
-    const isPublicRoute = publicRoutes.some((route) => pathname.startsWith(route))
+    const isPublicRoute = publicRoutes.some((route) =>
+        pathname === route || (route !== "/" && pathname.startsWith(`${route}/`))
+    )
     const isAuthRoute = authRoutes.includes(pathname)
 
     if(isAuthRoute){
@@ -20,7 +22,12 @@ export default auth((req) => {
     }
 
     if(!isLoggedIn && !isPublicRoute) {
-        return Response.redirect(new URL("/auth/sign-in", req.url))
+        const signInUrl = new URL("/auth/sign-in", req.url)
+        signInUrl.searchParams.set(
+            "callbackUrl",
+            `${pathname}${req.nextUrl.search}`,
+        )
+        return Response.redirect(signInUrl)
     }
 
     return null;

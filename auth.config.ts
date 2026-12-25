@@ -3,7 +3,7 @@ import GitHub from "next-auth/providers/github";
 import Google from "next-auth/providers/google";
 
 export default {
-    secret: process.env.BETTER_AUTH_SECRET,
+    secret: process.env.AUTH_SECRET ?? process.env.BETTER_AUTH_SECRET,
     session: { strategy: "jwt" },
     providers: [
         GitHub({
