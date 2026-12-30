@@ -29,6 +29,7 @@ type DashboardProject = {
   id: string
   title: string
   template: string
+  isFavorite: boolean
 }
 
 type DashboardSidebarNavProps = {
@@ -47,6 +48,7 @@ export function DashboardSidebarNav({
   signOutAction,
 }: DashboardSidebarNavProps) {
   const recentProjects = projects.slice(0, 5)
+  const starredProjects = projects.filter((project) => project.isFavorite)
 
   return (
     <Sidebar
@@ -105,9 +107,26 @@ export function DashboardSidebarNav({
             Starred
           </SidebarGroupLabel>
           <SidebarGroupContent>
-            <p className="px-3 py-1 text-[11px] text-zinc-600 group-data-[collapsible=icon]:hidden">
-              Starred projects will appear here.
-            </p>
+            {starredProjects.length > 0 ? (
+              <SidebarMenu className="gap-0.5">
+                {starredProjects.map((project) => (
+                  <SidebarMenuItem key={project.id}>
+                    <SidebarMenuButton
+                      render={<Link href={`/dashboard#project-${project.id}`} />}
+                      tooltip={`${project.title} · ${project.template}`}
+                      className="h-8 rounded-lg px-3 text-xs text-zinc-400 hover:bg-[#252529] hover:text-zinc-50"
+                    >
+                      <StarIcon className="text-amber-300" weight="fill" />
+                      <span className="truncate">{project.title}</span>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                ))}
+              </SidebarMenu>
+            ) : (
+              <p className="px-3 py-1 text-[11px] text-zinc-600 group-data-[collapsible=icon]:hidden">
+                Starred projects will appear here.
+              </p>
+            )}
           </SidebarGroupContent>
         </SidebarGroup>
 

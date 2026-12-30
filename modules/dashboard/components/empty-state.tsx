@@ -15,13 +15,13 @@ export default function EmptyState() {
       />
       <h3 className="text-base font-semibold text-zinc-100">No projects found</h3>
       <p className="mt-2 max-w-sm text-sm leading-6 text-zinc-400">
-        Your projects will show up here once you start building in your workspace.
+        Projects you create will appear here.
       </p>
       <Link
-        href="/workspace"
+        href="/dashboard/new"
         className="mt-5 inline-flex h-10 items-center gap-2 rounded-lg bg-orange-300 px-4 text-xs font-semibold text-[#17100b] transition hover:bg-orange-200"
       >
-        Open workspace <span aria-hidden="true">→</span>
+        Create a project <span aria-hidden="true">→</span>
       </Link>
     </div>
   )
