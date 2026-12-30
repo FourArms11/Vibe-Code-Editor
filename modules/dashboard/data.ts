@@ -10,7 +10,7 @@ export const getDashboardData = cache(async () => {
     return null
   }
 
-  const projects = await db.playground.findMany({
+  const projectRecords = await db.playground.findMany({
     where: { userId: user.id },
     orderBy: { createdAt: 'desc' },
     select: {
@@ -19,8 +19,16 @@ export const getDashboardData = cache(async () => {
       template: true,
       createdAt: true,
       description: true,
+      starMarked: {
+        where: { userId: user.id, isMarked: true },
+        select: { isMarked: true },
+      },
     },
   })
+  const projects = projectRecords.map(({ starMarked, ...project }) => ({
+    ...project,
+    isFavorite: starMarked.length > 0,
+  }))
 
   return {
     user: {

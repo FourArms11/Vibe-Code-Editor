@@ -2,9 +2,9 @@
 
 import { auth } from '@/auth'
 import { db } from '@/prisma/db'
+import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
-
-const templates = ['REACT', 'NEXTJS', 'EXPRESS', 'VUE', 'HONO', 'ANGULAR'] as const
+import { projectTemplates } from '@/modules/dashboard/components/project-templates'
 
 export type ProjectCreationState = {
   error: string | null
@@ -34,7 +34,7 @@ export async function createProjectAction(
   }
 
   const template = typeof templateValue === 'string'
-    ? templates.find((supportedTemplate) => supportedTemplate === templateValue)
+    ? projectTemplates.find((supportedTemplate) => supportedTemplate.value === templateValue)
     : undefined
 
   if (!template) {
@@ -44,10 +44,12 @@ export async function createProjectAction(
   await db.playground.create({
     data: {
       title,
-      template,
+      template: template.value,
+      description: template.detail,
       userId,
     },
   })
 
+  revalidatePath('/dashboard')
   redirect('/dashboard')
 }

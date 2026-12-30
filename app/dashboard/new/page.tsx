@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import ProjectCreationForm from '@/modules/dashboard/components/project-creation-form'
+import ProjectCreationFlow from '@/modules/dashboard/components/project-creation-flow'
 
 export const metadata: Metadata = {
   title: 'New project | CurseForge',
@@ -26,7 +26,7 @@ export default function NewProjectPage() {
             Name your project and choose the language or framework you want to build with.
           </p>
           <div className="mt-8">
-            <ProjectCreationForm />
+            <ProjectCreationFlow />
           </div>
         </div>
       </div>
